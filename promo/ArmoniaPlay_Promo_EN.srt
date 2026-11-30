@@ -1,0 +1,104 @@
+1
+00:00:00,400 --> 00:00:05,500
+ArmoniaPlay v2.2.1 by Lucio Ardito —
+The 100% offline local music player.
+
+2
+00:00:05,500 --> 00:00:11,000
+Build and play smart playlists directly on your computer
+using five combined musical rules.
+
+3
+00:00:11,000 --> 00:00:17,000
+Zero installation, zero cloud, total privacy:
+your entire music library stays locally on your machine.
+
+4
+00:00:17,000 --> 00:00:23,000
+Press Play to launch the 5-rule harmonic engine
+with a live spectrum visualizer and session tracker.
+
+5
+00:00:23,000 --> 00:00:29,500
+Five combined rules work together in real time:
+No-Repeat, M/F Voice Alternation, Camelot, BPM & Artist Separation.
+
+6
+00:00:29,500 --> 00:00:36,000
+Every queued track displays live compliance badges:
+voice alternation, harmonic key transition, smooth BPM & artist gap.
+
+7
+00:00:36,000 --> 00:00:42,500
+Interactive Camelot Wheel on the Circle of Fifths:
+choose Classic, Extended, Ascending & equal-power crossfade (0–8s).
+
+8
+00:00:42,500 --> 00:00:49,000
+Click any key slice on the Camelot Wheel
+to filter your queue to harmonically compatible tracks.
+
+9
+00:00:49,000 --> 00:00:55,500
+Control max BPM jumps (including ½/2x compatibility) and pick
+from 4 energy curves: Smooth, Ramp Up, Cool Down & Energy Wave.
+
+10
+00:00:55,500 --> 00:01:02,000
+The live BPM & Energy curve updates instantly,
+reordering the entire playlist in real time.
+
+11
+00:01:02,000 --> 00:01:08,000
+Auto Volume Leveling (gated RMS Auto-Loudness):
+pick Radio (-16 dB), Standard (-14 dB) or Club (-12 dB) targets.
+
+12
+00:01:08,000 --> 00:01:14,000
+Built-in broadcast compressor and anti-clipping limiter
+eliminate sudden volume jumps between tracks.
+
+13
+00:01:14,000 --> 00:01:20,500
+Drag & drop MP3, WAV, FLAC, OGG or M4A into your Library:
+reads ID3v2 tags, embedded artwork & optional filename tags.
+
+14
+00:01:20,500 --> 00:01:27,000
+The 100% offline audio analyzer detects musical key,
+BPM, RMS energy & integrated loudness automatically.
+
+15
+00:01:27,000 --> 00:01:33,200
+Quick voice confirmation modal (M / F / D / I)
+for individual files and entire subfolders on import.
+
+16
+00:01:33,200 --> 00:01:37,000
+Zoom in or customize any track's cover artwork
+with a single click on the player deck.
+
+17
+00:01:37,000 --> 00:01:43,000
+Instant IT / EN bilingual UI switch: change language
+and key notation live without interrupting playback.
+
+18
+00:01:43,000 --> 00:01:48,000
+Export playlists to .m3u and back up or restore
+all your custom tags and loudness measurements as .json.
+
+19
+00:01:48,000 --> 00:01:55,000
+Available as HTML5 Standalone, native macOS Universal app,
+Windows (.vbs / .exe), Linux (.deb) & Python Desktop launcher.
+
+20
+00:01:55,000 --> 00:02:01,000
+ArmoniaPlay is free & Open Source (MIT License):
+download it now at github.com/luciolibero/ArmoniaPlay.
+
+21
+00:02:01,000 --> 00:02:05,500
+If you find it useful, support the project on ko-fi.com/lucio54341 —
+Subscribe and try the Live Web Demo today!
