@@ -23,3 +23,6 @@ __pycache__/
 build/
 dist/
 *.spec
+
+# Large rendered promo videos (stored on Google Drive)
+promo/*.mp4
