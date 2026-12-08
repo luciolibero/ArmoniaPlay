@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# ArmoniaPlay — Lucio Ardito (Rimozione installazione desktop Linux utente)
+# ArmoniaPlay — CQLab (Rimozione installazione desktop Linux utente)
 
 DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 rm -rf "${DATA_HOME}/armoniaplay"

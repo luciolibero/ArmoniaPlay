@@ -1,4 +1,4 @@
-ArmoniaPlay — Lucio Ardito
+ArmoniaPlay — CQLab
 Guida rapida per Linux (Ubuntu, Debian, Mint, Fedora, Arch, Manjaro...)
 =======================================================================
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# ArmoniaPlay — Lucio Ardito (Installazione Desktop Linux senza root)
+# ArmoniaPlay — CQLab (Installazione Desktop Linux senza root)
 # Aggiunge ArmoniaPlay al menu Applicazioni, icona hicolor e comando terminale 'armoniaplay'.
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"

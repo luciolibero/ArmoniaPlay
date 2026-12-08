@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# ArmoniaPlay — Lucio Ardito (Build binario standalone Linux + pacchetto .deb)
+# ArmoniaPlay — CQLab (Build binario standalone Linux + pacchetto .deb)
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 HTML_SRC="${SCRIPT_DIR}/ArmoniaPlay-standalone.html"
@@ -86,9 +86,9 @@ Section: sound
 Priority: optional
 Architecture: all
 Depends: python3
-Maintainer: Lucio Ardito <luciolibero@users.noreply.github.com>
+Maintainer: CQLab <luciolibero@users.noreply.github.com>
 Description: ArmoniaPlay — Offline harmonic local music player (IT / EN)
- Local 100% offline music player by Lucio Ardito combining 5 smart rules:
+ Local 100% offline music player by CQLab combining 5 smart rules:
  No-Repeat, Male/Female voice alternation, Camelot harmonic transitions,
  BPM/Energy curves, and minimum same-artist separation.
 EOF

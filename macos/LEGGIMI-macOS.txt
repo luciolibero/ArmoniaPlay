@@ -1,4 +1,4 @@
-ArmoniaPlay — Lucio Ardito
+ArmoniaPlay — CQLab
 Guida alla compilazione ed esecuzione su macOS
 ==============================================
 

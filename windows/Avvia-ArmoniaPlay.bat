@@ -1,7 +1,7 @@
 @echo off
 setlocal EnableExtensions
 
-rem ArmoniaPlay — Lucio Ardito (QuickLaunch Windows)
+rem ArmoniaPlay — CQLab (QuickLaunch Windows)
 rem Doppio clic per avviare in finestra app dedicata (Edge/Chrome/Brave) senza installazioni.
 rem Puoi anche trascinare una cartella musicale sopra questo file (richiede Python 3).
 

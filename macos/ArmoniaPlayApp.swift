@@ -16,7 +16,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
             backing: .buffered,
             defer: false
         )
-        window.title = "ArmoniaPlay — Lucio Ardito"
+        window.title = "ArmoniaPlay — CQLab"
         window.minSize = NSSize(width: 900, height: 620)
         window.center()
 
@@ -51,12 +51,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
         } else {
             let fallback = isEnglish ? """
             <!DOCTYPE html><html lang="en"><body style="font-family:-apple-system;padding:40px;">
-            <h2>ArmoniaPlay — Lucio Ardito</h2>
+            <h2>ArmoniaPlay — CQLab</h2>
             <p>File ArmoniaPlay-standalone.html not found in the Resources bundle.</p>
             </body></html>
             """ : """
             <!DOCTYPE html><html lang="it"><body style="font-family:-apple-system;padding:40px;">
-            <h2>ArmoniaPlay — Lucio Ardito</h2>
+            <h2>ArmoniaPlay — CQLab</h2>
             <p>File ArmoniaPlay-standalone.html non trovato nel bundle Resources.</p>
             </body></html>
             """
@@ -105,7 +105,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
 
     @objc private func showAbout() {
         let alert = NSAlert()
-        alert.messageText = "ArmoniaPlay — Lucio Ardito"
+        alert.messageText = "ArmoniaPlay — CQLab"
         alert.informativeText = isEnglish
             ? "100% offline local music player (Italian / English).\nRules: No-Repeat, M/F Voice Alternation, Camelot Harmony, BPM/Energy, and Artist Separation."
             : "Player musicale locale 100% offline (Italiano / Inglese).\nRegole: No-Repeat, Alternanza voci M/F, Armonia Camelot, BPM/Energia e Separazione Artista."
