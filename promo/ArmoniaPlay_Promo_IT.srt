@@ -1,0 +1,104 @@
+1
+00:00:00,400 --> 00:00:05,500
+ArmoniaPlay v2.2.1 di CQLab —
+Il player musicale locale 100% offline.
+
+2
+00:00:05,500 --> 00:00:11,000
+Genera e riproduce playlist intelligenti applicando
+cinque regole musicali combinate sul tuo computer.
+
+3
+00:00:11,000 --> 00:00:17,000
+Zero installazioni, zero cloud e privacy totale:
+tutta la tua musica resta sempre sul tuo computer.
+
+4
+00:00:17,000 --> 00:00:23,000
+Premi Riproduci per avviare il motore a 5 regole
+con analizzatore spettrale e avanzamento live.
+
+5
+00:00:23,000 --> 00:00:29,500
+Le 5 regole combinate lavorano insieme in tempo reale:
+No-Repeat, Alternanza M/F, Camelot, BPM e Distanza Artista.
+
+6
+00:00:29,500 --> 00:00:36,000
+Ogni brano in coda mostra i badge di conformità:
+voce alternata, passaggio armonico, BPM fluido e artista separato.
+
+7
+00:00:36,000 --> 00:00:42,500
+Ruota di Camelot interattiva sul Circolo delle Quinte:
+scegli tra Camelot Classica, Estesa, Progressione e Crossfade 0–8s.
+
+8
+00:00:42,500 --> 00:00:49,000
+Clicca qualsiasi tonalità sulla Ruota di Camelot
+per filtrare la coda sui brani armonicamente compatibili.
+
+9
+00:00:49,000 --> 00:00:55,500
+Controlla la tolleranza BPM (incluso ½/2x) e scegli
+tra 4 curve energetiche: Fluida, Crescendo, Decrescendo e Onda.
+
+10
+00:00:55,500 --> 00:01:02,000
+La curva BPM ed Energia si aggiorna dal vivo
+ricalcolando istantaneamente tutta la scaletta.
+
+11
+00:01:02,000 --> 00:01:08,000
+Livellamento Volume automatico (Auto-Loudness RMS):
+scegli il target Radio (-16 dB), Standard (-14 dB) o Club (-12 dB).
+
+12
+00:01:08,000 --> 00:01:14,000
+Il compressore e limiter broadcast anti-clipping
+elimina ogni sbalzo improvviso di volume tra un brano e l'altro.
+
+13
+00:01:14,000 --> 00:01:20,500
+Trascina MP3, WAV, FLAC, OGG o M4A nella Libreria:
+legge tag ID3v2, copertine integrate e tag opzionali nel nome file.
+
+14
+00:01:20,500 --> 00:01:27,000
+L'analizzatore audio integrato 100% offline rileva
+tonalità, BPM, energia RMS e loudness automaticamente.
+
+15
+00:01:27,000 --> 00:01:33,200
+Finestra rapida di conferma voce (M / F / D / I)
+per singoli file e intere sottocartelle al caricamento.
+
+16
+00:01:33,200 --> 00:01:37,000
+Ingrandisci o personalizza la copertina di ogni brano
+con un clic sul lettore.
+
+17
+00:01:37,000 --> 00:01:43,000
+Interfaccia bilingue istantanea IT / EN: cambia lingua
+e notazione tonale dal vivo senza interrompere la musica.
+
+18
+00:01:43,000 --> 00:01:48,000
+Esporta la playlist in formato .m3u e salva o ripristina
+tutti i tuoi tag e misure loudness in formato .json.
+
+19
+00:01:48,000 --> 00:01:55,000
+Disponibile in versione HTML5 Standalone, App nativa macOS Universal,
+Windows (.vbs / .exe), Linux (.deb) e Python Desktop.
+
+20
+00:01:55,000 --> 00:02:01,000
+ArmoniaPlay è gratuito e Open Source (licenza MIT):
+scaricalo su github.com/luciolibero/ArmoniaPlay.
+
+21
+00:02:01,000 --> 00:02:05,500
+Se ti è utile, supporta il progetto su ko-fi.com/lucio54341 —
+Iscriviti al canale e prova subito la Demo Live!

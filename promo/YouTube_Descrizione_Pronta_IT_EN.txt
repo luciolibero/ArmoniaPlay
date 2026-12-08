@@ -1,0 +1,69 @@
+TITOLO YOUTUBE CONSIGLIATO (IT / EN):
+ArmoniaPlay — Player Musicale Offline con 5 Regole Armoniche, Camelot, BPM & Auto-Loudness (GRATIS / FREE)
+
+---
+
+DESCRIZIONE PRONTA DA INCOLLARE SU YOUTUBE:
+
+🇮🇹 ITALIANO
+
+Stanco di playlist casuali con brani ripetuti, salti bruschi di tonalità, sbalzi di BPM o cambi improvvisi di volume?
+
+Ho realizzato ArmoniaPlay, un player musicale locale 100% offline, gratuito e Open Source (MIT) che costruisce e riproduce playlist intelligenti direttamente sul tuo computer applicando 5 regole musicali combinate — con livellamento volume automatico (Auto-Loudness RMS + Broadcast Limiter) e interfaccia bilingue istantanea Italiano / English (IT / EN)!
+
+🌐 PROVA SUBITO LA DEMO LIVE NEL BROWSER:
+https://luciolibero.github.io/ArmoniaPlay/
+
+📥 DOWNLOAD GRATUITO (HTML5 Standalone, macOS Universal, Windows, Linux):
+https://github.com/luciolibero/ArmoniaPlay/releases/latest
+
+☕ SUPPORTA IL PROGETTO SU KO-FI:
+https://ko-fi.com/lucio54341
+
+---
+
+🇬🇧 ENGLISH
+
+Tired of random shuffle playlists with repeated songs, clashing musical keys, abrupt BPM jumps, or sudden volume swings?
+
+Meet ArmoniaPlay — a 100% offline, zero-installation, free & Open Source (MIT) local music player by CQLab that generates and plays intelligent playlists on your computer using 5 combined musical rules, real-time Auto Volume Leveling (gated RMS + Broadcast Limiter), and an instant IT / EN bilingual interface.
+
+🌐 TRY THE LIVE WEB DEMO:
+https://luciolibero.github.io/ArmoniaPlay/
+
+📥 FREE DOWNLOAD (HTML5 Standalone, macOS Universal, Windows, Linux):
+https://github.com/luciolibero/ArmoniaPlay/releases/latest
+
+☕ SUPPORT ON KO-FI:
+https://ko-fi.com/lucio54341
+
+---
+
+⏱️ CAPITOLI DEL VIDEO / VIDEO CHAPTERS:
+0:00 Introduzione / Introduction — ArmoniaPlay v2.2.1
+0:11 Player 100% offline & Privacy totale / Offline Playback & Privacy
+0:23 Le 5 Regole Combinate & Coda Intelligente / The 5 Combined Rules & Smart Queue
+0:36 Ruota di Camelot & Crossfade equal-power / Interactive Camelot Wheel & Crossfade
+0:49 Curve BPM & Energia dal vivo / Live BPM & Energy Curves
+1:02 Livellamento Volume (Auto-Loudness + Limiter) / Auto Volume Leveling
+1:14 Libreria, Tag ID3v2 & Analizzatore Audio Offline / Library, ID3 Tags & Offline Analyzer
+1:27 Conferma Rapida Voci (M/F/D/I) & Zoom Copertina / Quick Voice Modal & Cover Zoom
+1:37 Switch Bilingue IT/EN istantaneo & Export .m3u / Instant IT/EN Toggle & .m3u Export
+1:48 Multipiattaforma: HTML5, macOS, Windows, Linux / Cross-Platform Releases
+1:55 Download gratuito su GitHub & Ko-fi / Free Download & Outro
+
+---
+
+✨ FUNZIONALITÀ PRINCIPALI / KEY FEATURES:
+1. No-Repeat: ogni brano suona una sola volta nel ciclo (zero ripetizioni)
+2. Alternanza Voci M ↔ F: alterna voci Maschili e Femminili usando Duetti (D) e Strumentali (I) come ponti neutri
+3. Logica Armonica (Ruota di Camelot / Circolo delle Quinte): Camelot Classica, Estesa, Progressione + Crossfade equal-power (0s–8s)
+4. Curve BPM & Energia: Fluida, Crescendo (Warm-up), Decrescendo (Cool-down) e Onda Energetica (picco 65%) con tolleranza BPM e ½/2x
+5. Separazione Artista: distanza minima personalizzabile (≥1 fino a ≥5 brani) con normalizzazione automatica di "feat." / "ft."
+6. Auto-Loudness + Broadcast Limiter: analisi RMS integrata stile EBU R128 (-16 dB Radio / -14 dB Standard / -12 dB Club) + protezione anti-clipping
+7. 100% Offline: analizzatore locale (Goertzel + Krumhansl-Schmuckler), lettura ID3v2/FLAC/M4A/copertine, export .m3u e backup .json
+
+💬 Scrivi nei commenti quali regole usi di più per le tue playlist o che funzione vorresti vedere nel prossimo aggiornamento!
+💬 Let me know in the comments how you build your playlists and what feature you'd like to see next!
+
+#ArmoniaPlay #MusicPlayer #CamelotWheel #HarmonicMixing #SmartPlaylist #OpenSource #OfflineMusicPlayer #CQLab #DJTools #AudioSoftware
