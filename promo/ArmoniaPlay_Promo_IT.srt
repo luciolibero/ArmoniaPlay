@@ -1,6 +1,6 @@
 1
 00:00:00,400 --> 00:00:05,500
-ArmoniaPlay v2.2.1 di Lucio Ardito —
+ArmoniaPlay v2.2.1 di CQLab —
 Il player musicale locale 100% offline.
 
 2

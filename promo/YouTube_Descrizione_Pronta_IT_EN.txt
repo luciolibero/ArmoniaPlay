@@ -26,7 +26,7 @@ https://ko-fi.com/lucio54341
 
 Tired of random shuffle playlists with repeated songs, clashing musical keys, abrupt BPM jumps, or sudden volume swings?
 
-Meet ArmoniaPlay — a 100% offline, zero-installation, free & Open Source (MIT) local music player by Lucio Ardito that generates and plays intelligent playlists on your computer using 5 combined musical rules, real-time Auto Volume Leveling (gated RMS + Broadcast Limiter), and an instant IT / EN bilingual interface.
+Meet ArmoniaPlay — a 100% offline, zero-installation, free & Open Source (MIT) local music player by CQLab that generates and plays intelligent playlists on your computer using 5 combined musical rules, real-time Auto Volume Leveling (gated RMS + Broadcast Limiter), and an instant IT / EN bilingual interface.
 
 🌐 TRY THE LIVE WEB DEMO:
 https://luciolibero.github.io/ArmoniaPlay/
@@ -66,4 +66,4 @@ https://ko-fi.com/lucio54341
 💬 Scrivi nei commenti quali regole usi di più per le tue playlist o che funzione vorresti vedere nel prossimo aggiornamento!
 💬 Let me know in the comments how you build your playlists and what feature you'd like to see next!
 
-#ArmoniaPlay #MusicPlayer #CamelotWheel #HarmonicMixing #SmartPlaylist #OpenSource #OfflineMusicPlayer #LucioArdito #DJTools #AudioSoftware
+#ArmoniaPlay #MusicPlayer #CamelotWheel #HarmonicMixing #SmartPlaylist #OpenSource #OfflineMusicPlayer #CQLab #DJTools #AudioSoftware
