@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-# ArmoniaPlay — Lucio Ardito
+# ArmoniaPlay — CQLab
 # Compilatore nativo macOS (Swift + Cocoa + WKWebView)
 # Genera ArmoniaPlay.app nativo (Apple Silicon / Intel) + ArmoniaPlay-macOS.dmg
 
@@ -13,7 +13,7 @@ MACOS_DIR="${CONTENTS_DIR}/MacOS"
 RES_DIR="${CONTENTS_DIR}/Resources"
 
 echo "=================================================="
-echo "  ArmoniaPlay — Lucio Ardito (Build Nativo macOS)"
+echo "  ArmoniaPlay — CQLab (Build Nativo macOS)"
 echo "=================================================="
 
 if ! command -v swiftc >/dev/null 2>&1; then
@@ -105,9 +105,9 @@ cat > "${CONTENTS_DIR}/Info.plist" <<EOF
   <key>CFBundleName</key>
   <string>ArmoniaPlay</string>
   <key>CFBundleDisplayName</key>
-  <string>ArmoniaPlay — Lucio Ardito</string>
+  <string>ArmoniaPlay — CQLab</string>
   <key>CFBundleIdentifier</key>
-  <string>it.lucioardito.armoniaplay</string>
+  <string>it.cqlab.armoniaplay</string>
   <key>CFBundleVersion</key>
   <string>2.2.1</string>
   <key>CFBundleShortVersionString</key>
@@ -121,7 +121,7 @@ cat > "${CONTENTS_DIR}/Info.plist" <<EOF
   <key>NSHighResolutionCapable</key>
   <true/>
   <key>NSHumanReadableCopyright</key>
-  <string>Lucio Ardito</string>
+  <string>CQLab</string>
   ${ICON_KEY}
 </dict>
 </plist>

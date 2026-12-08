@@ -1,4 +1,4 @@
-' ArmoniaPlay — Lucio Ardito (Avvio silenzioso senza finestra terminale)
+' ArmoniaPlay — CQLab (Avvio silenzioso senza finestra terminale)
 Set fso = CreateObject("Scripting.FileSystemObject")
 Set sh = CreateObject("WScript.Shell")
 dir = fso.GetParentFolderName(WScript.ScriptFullName)

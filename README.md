@@ -1,10 +1,10 @@
-# ArmoniaPlay — Lucio Ardito 🎵
+# ArmoniaPlay — CQLab 🎵
 
 [![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Supporta%20%2F%20Donate-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/lucio54341)
 
 **🇮🇹 Italiano** | **[🇬🇧 English below](#-english-documentation)**
 
-Player musicale locale (**zero installazioni, 100% offline, privacy totale**) ideato da **Lucio Ardito** per generare e riprodurre playlist intelligenti direttamente sul proprio computer applicando **cinque regole musicali combinate**, con interfaccia bilingue **Italiano / English (`IT / EN`)**.
+Player musicale locale (**zero installazioni, 100% offline, privacy totale**) ideato da **CQLab** per generare e riprodurre playlist intelligenti direttamente sul proprio computer applicando **cinque regole musicali combinate**, con interfaccia bilingue **Italiano / English (`IT / EN`)**.
 
 - 🌐 **Demo Live (GitHub Pages):** [Apri ArmoniaPlay nel browser](https://luciolibero.github.io/ArmoniaPlay/)
 - 📦 **Download pronti all'uso:** [Sezione Releases](https://github.com/luciolibero/ArmoniaPlay/releases)
@@ -117,7 +117,7 @@ ArmoniaPlay/
 
 # 🇬🇧 English Documentation
 
-A 100% offline, zero-installation local music player created by **Lucio Ardito** that builds and plays intelligent playlists on your computer using **five combined musical rules**, featuring **Auto Volume Leveling (Loudness + Limiter)** and an instant **Italian / English (`IT / EN`)** interface.
+A 100% offline, zero-installation local music player created by **CQLab** that builds and plays intelligent playlists on your computer using **five combined musical rules**, featuring **Auto Volume Leveling (Loudness + Limiter)** and an instant **Italian / English (`IT / EN`)** interface.
 
 - 🌐 **Live Demo (GitHub Pages):** [Open ArmoniaPlay in your browser](https://luciolibero.github.io/ArmoniaPlay/)
 - 📦 **Ready-to-use Packages:** [Releases](https://github.com/luciolibero/ArmoniaPlay/releases)
@@ -161,4 +161,4 @@ Se ArmoniaPlay ti è utile, puoi offrire un caffè o supportare lo sviluppo su *
 
 ## 📄 License
 
-MIT License — Copyright © 2026 **Lucio Ardito**.
+MIT License — Copyright © 2026 **CQLab**.

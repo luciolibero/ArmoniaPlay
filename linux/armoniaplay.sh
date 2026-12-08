@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# ArmoniaPlay — Lucio Ardito (Launcher Linux)
+# ArmoniaPlay — CQLab (Launcher Linux)
 # Avvia in finestra app dedicata (Chrome/Chromium/Edge/Brave) oppure carica una cartella locale con Python 3.
 
 SCRIPT_DIR="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"

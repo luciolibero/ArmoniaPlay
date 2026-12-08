@@ -2,7 +2,7 @@
 setlocal EnableExtensions
 
 echo ====================================================
-echo   ArmoniaPlay — Lucio Ardito (Build Nativo Windows)
+echo   ArmoniaPlay — CQLab (Build Nativo Windows)
 echo ====================================================
 echo.
 
