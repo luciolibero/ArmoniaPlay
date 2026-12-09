@@ -66,6 +66,30 @@
     .viz-expand-btn:hover { color: var(--fg); background: var(--card); }
     .viz-box { height: 116px; position: relative; transition: height 0.18s ease; }
     .viz-box.expanded { height: 184px; }
+    .viz-eq-btn { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 7px; border-radius: 5px; border: 1px solid var(--border); background: var(--content); color: var(--muted); cursor: pointer; font-size: 10.5px; font-weight: 700; letter-spacing: 0.02em; transition: background-color 0.15s, color 0.15s, border-color 0.15s; }
+    .viz-eq-btn:hover { color: var(--fg); background: var(--card); }
+    .viz-eq-btn.is-open { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); }
+    .viz-eq-dot { width: 6px; height: 6px; border-radius: 999px; background: var(--muted); opacity: 0.45; }
+    .viz-eq-dot.is-active { background: #fbbf24; opacity: 1; box-shadow: 0 0 6px rgba(251, 191, 36, 0.85); }
+    .viz-eq-dot.is-bypassed { background: var(--muted); opacity: 0.35; box-shadow: none; }
+    .eq-drawer { border-top: 1px solid var(--border); background: var(--card); padding: 10px 10px 9px; display: flex; flex-direction: column; gap: 8px; }
+    .eq-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+    .eq-toolbar-left, .eq-toolbar-right { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .eq-btn { padding: 3px 8px; border-radius: 5px; border: 1px solid var(--border); background: var(--content); color: var(--fg); cursor: pointer; font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
+    .eq-btn:hover { opacity: 0.88; }
+    .eq-btn.is-active { background: #d97706; border-color: #d97706; color: #fff; }
+    .eq-btn.is-bypass { background: var(--content); color: var(--muted); border-style: dashed; }
+    .eq-preamp-row { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 6px; background: var(--content); border: 1px solid var(--border); font-size: 11px; flex-wrap: wrap; }
+    .eq-preamp-row input[type="range"] { width: 96px; flex-shrink: 0; }
+    .eq-save-row { display: flex; align-items: center; gap: 6px; padding: 5px 7px; border-radius: 6px; background: var(--content); border: 1px solid var(--border); }
+    .eq-save-row input[type="text"] { flex: 1; min-width: 110px; font-size: 11.5px; padding: 4px 7px; }
+    .eq-bands { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; padding: 4px 2px 2px; }
+    .eq-band { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+    .eq-val { font-size: 9.5px; color: var(--muted); line-height: 1; white-space: nowrap; }
+    .eq-val.is-mod { color: #f59e0b; font-weight: 700; }
+    .eq-fader-wrap { height: 84px; display: flex; align-items: center; justify-content: center; width: 100%; }
+    .eq-fader { writing-mode: vertical-lr; direction: rtl; appearance: slider-vertical; -webkit-appearance: slider-vertical; width: 18px; height: 80px; margin: 0; accent-color: #f59e0b; cursor: pointer; }
+    .eq-freq { font-size: 9.5px; color: var(--muted); font-weight: 600; line-height: 1; }
     .chart-box { height: 90px; border-radius: 8px; background: var(--content); border: 1px solid var(--border); padding: 4px 8px; margin-top: 8px; }
     canvas { width: 100%; height: 100%; display: block; }
     input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
@@ -202,10 +226,41 @@
                   <button type="button" class="viz-mode-btn" data-viz-mode="bars" data-i18n="vizModeBars">Barre</button>
                   <button type="button" class="viz-mode-btn" data-viz-mode="wave" data-i18n="vizModeWave">Onda</button>
                 </div>
+                <button id="btnToggleEq" type="button" class="viz-eq-btn" data-i18n-title="eqToggleTitle" title="Equalizzatore 10 bande">
+                  <span id="vizEqDot" class="viz-eq-dot" aria-hidden="true"></span><span>EQ</span>
+                </button>
                 <button id="btnVizExpand" type="button" class="viz-expand-btn" data-i18n-title="vizExpandTitle" title="Espandi / Riduci spettro">⤢</button>
               </div>
             </div>
             <div id="vizBox" class="viz-box"><canvas id="visualizer"></canvas></div>
+            <div id="eqDrawer" class="eq-drawer hidden">
+              <div class="eq-toolbar">
+                <div class="eq-toolbar-left">
+                  <select id="eqPresetSelect" style="font-size:11.5px;padding:3px 6px;max-width:155px;"></select>
+                  <button id="btnEqSaveOpen" type="button" class="eq-btn" data-i18n="eqSaveBtn">+ Salva</button>
+                  <button id="btnEqDeletePreset" type="button" class="eq-btn hidden" data-i18n-title="eqDeleteTitle" title="Elimina preset personalizzato">✕</button>
+                </div>
+                <div class="eq-toolbar-right">
+                  <button id="btnEqBypass" type="button" class="eq-btn is-active" data-i18n="eqActiveBtn">EQ ON</button>
+                  <button id="btnEqFlat" type="button" class="eq-btn" data-i18n="eqFlatBtn">Flat</button>
+                </div>
+              </div>
+              <div id="eqSaveRow" class="eq-save-row hidden">
+                <input id="eqSaveNameInput" type="text" maxlength="32" data-i18n-placeholder="eqSavePlaceholder" placeholder="Nome preset (es. Studio Warm)..." />
+                <button id="btnEqSaveConfirm" type="button" class="eq-btn is-active" data-i18n="eqSaveConfirmBtn">Salva</button>
+                <button id="btnEqSaveCancel" type="button" class="eq-btn">✕</button>
+              </div>
+              <div class="eq-preamp-row">
+                <span style="font-weight:600;color:var(--fg);" data-i18n="eqPreampLabel">Preamp</span>
+                <input id="eqPreampSlider" type="range" min="-12" max="12" step="0.5" value="0" data-i18n-title="eqDblClickTip" title="Doppio clic per azzerare a 0 dB" />
+                <span id="eqPreampVal" class="mono" style="min-width:46px;color:var(--muted);">0.0 dB</span>
+                <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;margin-left:auto;color:var(--muted);">
+                  <input id="eqAutoPreamp" type="checkbox" checked />
+                  <span data-i18n="eqAutoPreampLabel">Auto-Preamp</span>
+                </label>
+              </div>
+              <div id="eqBandsGrid" class="eq-bands"></div>
+            </div>
           </div>
           <input id="seekBar" type="range" min="0" max="1000" value="0" />
           <div class="row-between mono" style="font-size:11.5px;color:var(--muted);margin-bottom:10px;">
@@ -336,6 +391,21 @@
                   <option value="off" data-i18n="normLim_off">Disattivato</option>
                 </select>
               </div>
+            </div>
+          </div>
+
+          <div class="rule-box">
+            <label class="row-between" style="cursor:pointer;">
+              <div><strong data-i18n="autoTrimTitle">Auto-Trim Silenzi (Intro / Outro)</strong><div class="rule-desc" data-i18n="autoTrimDesc">Salta silenzi iniziali e code vuote nel crossfade + pre-analisi brano successivo</div></div>
+              <input id="ruleAutoTrim" type="checkbox" checked />
+            </label>
+            <div class="row-between" style="font-size:12px;">
+              <span style="color:var(--muted);" data-i18n="autoTrimThreshLabel">Soglia rilevamento silenzio:</span>
+              <select id="autoTrimThresh" class="mono">
+                <option value="-48" data-i18n="autoTrim_48">Conservativo (-48 dB)</option>
+                <option value="-38" selected data-i18n="autoTrim_38">Standard (-38 dB)</option>
+                <option value="-30" data-i18n="autoTrim_30">Radio / Club (-30 dB)</option>
+              </select>
             </div>
           </div>
 
@@ -1787,6 +1857,68 @@
     return Math.pow(10, Number(db) / 20);
   }
 
+  /**
+   * Rileva i punti di ingresso/uscita udibili (cueIn / cueOut in secondi)
+   * per le 3 soglie di Auto-Trim Silenzi (-48, -38, -30 dBFS) in un singolo passaggio.
+   */
+  function analyzeCueMap(channels, sampleRate) {
+    const chList = Array.isArray(channels) ? channels.filter((c) => c && c.length > 0) : (channels && channels.length ? [channels] : []);
+    if (!chList.length || !sampleRate) return null;
+
+    const numCh = chList.length;
+    const totalLen = chList[0].length;
+    const duration = totalLen / sampleRate;
+    if (duration < 4) return null;
+
+    const winSize = Math.max(256, Math.round(sampleRate * 0.02)); // finestre da 20ms
+    const stride = sampleRate >= 40000 ? 4 : 2;
+    const numFrames = Math.ceil(totalLen / winSize);
+    const thresholds = [-48, -38, -30];
+    const linPowThresh = thresholds.map((db) => Math.pow(10, db / 10));
+    const firstFrame = [-1, -1, -1];
+    const lastFrame = [-1, -1, -1];
+
+    for (let f = 0; f < numFrames; f++) {
+      const start = f * winSize;
+      const end = Math.min(totalLen, start + winSize);
+      let sumSq = 0, cnt = 0;
+      for (let i = start; i < end; i += stride) {
+        let chSum = 0;
+        for (let c = 0; c < numCh; c++) {
+          const v = chList[c][i];
+          chSum += v * v;
+        }
+        sumSq += chSum / numCh;
+        cnt++;
+      }
+      if (!cnt) continue;
+      const ms = sumSq / cnt;
+      for (let t = 0; t < thresholds.length; t++) {
+        if (ms >= linPowThresh[t]) {
+          if (firstFrame[t] === -1) firstFrame[t] = f;
+          lastFrame[t] = f;
+        }
+      }
+    }
+
+    const cueMap = {};
+    for (let t = 0; t < thresholds.length; t++) {
+      const key = String(thresholds[t]);
+      let cIn = 0;
+      let cOut = duration;
+      if (firstFrame[t] !== -1) {
+        cIn = Math.max(0, (firstFrame[t] * winSize) / sampleRate - 0.06);
+        cIn = Math.min(cIn, duration * 0.25);
+      }
+      if (lastFrame[t] !== -1) {
+        cOut = Math.min(duration, ((lastFrame[t] + 1) * winSize) / sampleRate + 0.08);
+      }
+      if (cOut - cIn < 4.0) { cIn = 0; cOut = duration; }
+      cueMap[key] = [Math.round(cIn * 100) / 100, Math.round(cOut * 100) / 100];
+    }
+    return cueMap;
+  }
+
   function exportM3U(queueItems, lang) {
     const lines = ['#EXTM3U', '#PLAYLIST:ArmoniaPlay — CQLab'];
     for (const item of queueItems) {
@@ -1831,6 +1963,7 @@
     generateFallbackCoverDataUrl,
     analyzeAudioSamples,
     analyzeLoudness,
+    analyzeCueMap,
     computeNormGainDb,
     dbToLinear,
     exportM3U
@@ -1874,6 +2007,36 @@
         vizModeBars: 'Barre',
         vizModeWave: 'Onda',
         vizExpandTitle: 'Espandi / Riduci spettro',
+        eqToggleTitle: 'Equalizzatore 10 bande ISO',
+        eqSaveBtn: '+ Salva',
+        eqSaveConfirmBtn: 'Salva',
+        eqSavePlaceholder: 'Nome preset (es. Studio Warm)...',
+        eqDeleteTitle: 'Elimina preset personalizzato',
+        eqActiveBtn: 'EQ ON',
+        eqBypassBtn: 'BYPASS',
+        eqFlatBtn: 'Flat',
+        eqPreampLabel: 'Preamp',
+        eqAutoPreampLabel: 'Auto-Preamp',
+        eqDblClickTip: 'Doppio clic per azzerare a 0 dB',
+        eqPresetCustomGroup: 'Personalizzati',
+        eqPresetBuiltInGroup: 'Preset Studio',
+        eqPreset_flat: 'Flat (Neutro)',
+        eqPreset_warm: 'Caldo / Warm',
+        eqPreset_vocal: 'Voce / Vocal',
+        eqPreset_club: 'Club / Bass',
+        eqPreset_lounge: 'Lounge / Soft',
+        eqPreset_radio: 'Radio / Broadcast',
+        eqPreset_acoustic: 'Acustico',
+        eqPreset_loudness: 'Loudness (Fletcher)',
+        eqPreset_manual: 'Manuale',
+        autoTrimTitle: 'Auto-Trim Silenzi (Intro / Outro)',
+        autoTrimDesc: 'Salta silenzi iniziali e code vuote nel crossfade + pre-analisi brano successivo',
+        autoTrimThreshLabel: 'Soglia rilevamento silenzio:',
+        autoTrim_48: 'Conservativo (-48 dB)',
+        autoTrim_38: 'Standard (-38 dB)',
+        autoTrim_30: 'Radio / Club (-30 dB)',
+        statusEqPresetSaved: (name) => `Preset EQ salvato: "${name}".`,
+        statusEqPresetDeleted: (name) => `Preset EQ eliminato: "${name}".`,
         rulesTitle: 'Regole di Riproduzione (5)',
         compliancePct: (n) => `${n}% conformità`,
         rule1Title: '1. Non ripetere il brano',
@@ -2031,6 +2194,36 @@
         vizModeBars: 'Bars',
         vizModeWave: 'Wave',
         vizExpandTitle: 'Expand / Collapse spectrum',
+        eqToggleTitle: '10-Band ISO Equalizer',
+        eqSaveBtn: '+ Save',
+        eqSaveConfirmBtn: 'Save',
+        eqSavePlaceholder: 'Preset name (e.g. Studio Warm)...',
+        eqDeleteTitle: 'Delete custom preset',
+        eqActiveBtn: 'EQ ON',
+        eqBypassBtn: 'BYPASS',
+        eqFlatBtn: 'Flat',
+        eqPreampLabel: 'Preamp',
+        eqAutoPreampLabel: 'Auto-Preamp',
+        eqDblClickTip: 'Double-click to reset to 0 dB',
+        eqPresetCustomGroup: 'Custom Presets',
+        eqPresetBuiltInGroup: 'Studio Presets',
+        eqPreset_flat: 'Flat (Neutral)',
+        eqPreset_warm: 'Warm',
+        eqPreset_vocal: 'Vocal Boost',
+        eqPreset_club: 'Club / Bass',
+        eqPreset_lounge: 'Lounge / Soft',
+        eqPreset_radio: 'Radio / Broadcast',
+        eqPreset_acoustic: 'Acoustic',
+        eqPreset_loudness: 'Loudness (Fletcher)',
+        eqPreset_manual: 'Manual',
+        autoTrimTitle: 'Auto-Trim Silence (Intro / Outro)',
+        autoTrimDesc: 'Skip leading silence & empty tails in crossfade + pre-analyze next track',
+        autoTrimThreshLabel: 'Silence detection threshold:',
+        autoTrim_48: 'Conservative (-48 dB)',
+        autoTrim_38: 'Standard (-38 dB)',
+        autoTrim_30: 'Radio / Club (-30 dB)',
+        statusEqPresetSaved: (name) => `EQ preset saved: "${name}".`,
+        statusEqPresetDeleted: (name) => `EQ preset deleted: "${name}".`,
         rulesTitle: 'Playback Rules (5)',
         compliancePct: (n) => `${n}% compliance`,
         rule1Title: '1. Do not repeat tracks',
@@ -2295,9 +2488,175 @@
       ];
     }
 
-    let audioCtx = null, masterGain = null, levelerNode = null, limiterNode = null, analyserNode = null;
+    const EQ_STORAGE_KEY = 'armoniaplay_eq_v1';
+    const EQ_BAND_DEFS = [
+      { f: 31,    lbl: '31',  type: 'lowshelf',  q: 0.707 },
+      { f: 63,    lbl: '63',  type: 'peaking',   q: 1.414 },
+      { f: 125,   lbl: '125', type: 'peaking',   q: 1.414 },
+      { f: 250,   lbl: '250', type: 'peaking',   q: 1.414 },
+      { f: 500,   lbl: '500', type: 'peaking',   q: 1.414 },
+      { f: 1000,  lbl: '1k',  type: 'peaking',   q: 1.414 },
+      { f: 2000,  lbl: '2k',  type: 'peaking',   q: 1.414 },
+      { f: 4000,  lbl: '4k',  type: 'peaking',   q: 1.414 },
+      { f: 8000,  lbl: '8k',  type: 'peaking',   q: 1.414 },
+      { f: 16000, lbl: '16k', type: 'highshelf', q: 0.707 }
+    ];
+    const EQ_BUILTIN_PRESETS = {
+      flat:     [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      warm:     [2.5, 3.0, 2.0, 1.0, 0, -0.5, -1.0, -0.5, 0.5, 1.0],
+      vocal:    [-2.0, -1.5, -1.0, 0.5, 2.0, 3.5, 3.5, 2.0, 0.5, -0.5],
+      club:     [4.5, 5.0, 3.0, 0.5, -1.0, -0.5, 1.0, 2.5, 3.0, 2.5],
+      lounge:   [2.0, 1.5, 0.5, 0, -0.5, -1.0, -1.5, -1.5, 0.5, 1.0],
+      radio:    [-2.5, 1.5, 2.0, 0.5, 1.0, 2.5, 3.0, 2.5, 1.5, 0],
+      acoustic: [1.5, 2.0, 1.5, 0.5, 0, 1.0, 2.0, 2.5, 2.0, 1.5],
+      loudness: [4.0, 3.5, 1.5, 0, -1.5, -1.5, 0, 2.0, 3.5, 4.0]
+    };
+
+    const eqState = {
+      open: false,
+      bypassed: false,
+      preampDb: 0,
+      autoPreamp: true,
+      preset: 'flat',
+      bands: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      customPresets: {}
+    };
+    (function loadEqState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(EQ_STORAGE_KEY) || 'null');
+        if (raw && typeof raw === 'object') {
+          if (typeof raw.open === 'boolean') eqState.open = raw.open;
+          if (typeof raw.bypassed === 'boolean') eqState.bypassed = raw.bypassed;
+          if (Number.isFinite(raw.preampDb)) eqState.preampDb = Math.max(-12, Math.min(12, Number(raw.preampDb)));
+          if (typeof raw.autoPreamp === 'boolean') eqState.autoPreamp = raw.autoPreamp;
+          if (typeof raw.preset === 'string') eqState.preset = raw.preset;
+          if (Array.isArray(raw.bands) && raw.bands.length === 10) {
+            eqState.bands = raw.bands.map((v) => Math.max(-12, Math.min(12, Math.round((Number(v) || 0) * 2) / 2)));
+          }
+          if (raw.customPresets && typeof raw.customPresets === 'object') {
+            for (const [k, v] of Object.entries(raw.customPresets)) {
+              if (Array.isArray(v) && v.length === 10) {
+                eqState.customPresets[k] = v.map((n) => Math.max(-12, Math.min(12, Math.round((Number(n) || 0) * 2) / 2)));
+              }
+            }
+          }
+        }
+      } catch (_) {}
+    })();
+
+    function saveEqState() {
+      try { localStorage.setItem(EQ_STORAGE_KEY, JSON.stringify(eqState)); } catch (_) {}
+    }
+
+    function isEqNonFlat() {
+      return Math.abs(eqState.preampDb) >= 0.05 || eqState.bands.some((g) => Math.abs(g) >= 0.05);
+    }
+
+    function getEffectiveEqPreampDb() {
+      if (eqState.bypassed) return 0;
+      let db = eqState.preampDb;
+      if (eqState.autoPreamp) {
+        let maxBoost = 0;
+        for (let i = 0; i < eqState.bands.length; i++) {
+          if (eqState.bands[i] > maxBoost) maxBoost = eqState.bands[i];
+        }
+        db -= maxBoost * 0.75;
+      }
+      return Math.max(-15, Math.min(12, Math.round(db * 10) / 10));
+    }
+
+    let audioCtx = null, masterGain = null, eqPreampNode = null, eqFilters = [], levelerNode = null, limiterNode = null, analyserNode = null;
     let deckASource = null, deckBSource = null, deckAGain = null, deckBGain = null, deckANormGain = null, deckBNormGain = null, synthGain = null;
     let decksRoutedToWebAudio = false, masterVolume = 0.8;
+
+    function applyEqToAudio(smooth = true) {
+      if (!audioCtx || !eqPreampNode || eqFilters.length !== 10) return;
+      const now = audioCtx.currentTime;
+      const effPre = getEffectiveEqPreampDb();
+      const linPre = E.dbToLinear(effPre);
+      eqPreampNode.gain.cancelScheduledValues(now);
+      if (smooth) eqPreampNode.gain.setTargetAtTime(linPre, now, 0.02);
+      else eqPreampNode.gain.setValueAtTime(linPre, now);
+
+      for (let i = 0; i < 10; i++) {
+        const g = eqState.bypassed ? 0 : eqState.bands[i];
+        eqFilters[i].gain.cancelScheduledValues(now);
+        if (smooth) eqFilters[i].gain.setTargetAtTime(g, now, 0.02);
+        else eqFilters[i].gain.setValueAtTime(g, now);
+      }
+    }
+
+    // Calcola la risposta in frequenza (dB) della catena EQ a 10 bande (esatta RBJ biquad)
+    let eqCurveCacheKey = '';
+    let eqCurveCacheVals = null;
+    function getEqCurveDbForFreqs(freqs) {
+      const key = eqState.bands.join(',') + '|' + freqs.length;
+      if (key === eqCurveCacheKey && eqCurveCacheVals) return eqCurveCacheVals;
+      const fs = (audioCtx && audioCtx.sampleRate) ? audioCtx.sampleRate : 48000;
+      const out = new Float32Array(freqs.length);
+
+      // Calcolo coefficienti RBJ per ogni filtro non nullo
+      const activeCoeffs = [];
+      for (let bi = 0; bi < EQ_BAND_DEFS.length; bi++) {
+        const gainDb = eqState.bands[bi];
+        if (Math.abs(gainDb) < 0.05) continue;
+        const def = EQ_BAND_DEFS[bi];
+        const A = Math.pow(10, gainDb / 40);
+        const w0 = 2 * Math.PI * Math.min(def.f, fs * 0.45) / fs;
+        const cosW = Math.cos(w0), sinW = Math.sin(w0);
+        let b0, b1, b2, a0, a1, a2;
+        if (def.type === 'lowshelf') {
+          const alpha = sinW / 2 * Math.sqrt((A + 1 / A) * (1 / def.q - 1) + 2);
+          const sq = 2 * Math.sqrt(A) * alpha;
+          b0 = A * ((A + 1) - (A - 1) * cosW + sq);
+          b1 = 2 * A * ((A - 1) - (A + 1) * cosW);
+          b2 = A * ((A + 1) - (A - 1) * cosW - sq);
+          a0 = (A + 1) + (A - 1) * cosW + sq;
+          a1 = -2 * ((A - 1) + (A + 1) * cosW);
+          a2 = (A + 1) + (A - 1) * cosW - sq;
+        } else if (def.type === 'highshelf') {
+          const alpha = sinW / 2 * Math.sqrt((A + 1 / A) * (1 / def.q - 1) + 2);
+          const sq = 2 * Math.sqrt(A) * alpha;
+          b0 = A * ((A + 1) + (A - 1) * cosW + sq);
+          b1 = -2 * A * ((A - 1) + (A + 1) * cosW);
+          b2 = A * ((A + 1) + (A - 1) * cosW - sq);
+          a0 = (A + 1) - (A - 1) * cosW + sq;
+          a1 = 2 * ((A - 1) - (A + 1) * cosW);
+          a2 = (A + 1) - (A - 1) * cosW - sq;
+        } else {
+          const alpha = sinW / (2 * def.q);
+          b0 = 1 + alpha * A;
+          b1 = -2 * cosW;
+          b2 = 1 - alpha * A;
+          a0 = 1 + alpha / A;
+          a1 = -2 * cosW;
+          a2 = 1 - alpha / A;
+        }
+        activeCoeffs.push({ b0: b0 / a0, b1: b1 / a0, b2: b2 / a0, a1: a1 / a0, a2: a2 / a0 });
+      }
+
+      if (activeCoeffs.length) {
+        for (let i = 0; i < freqs.length; i++) {
+          const w = 2 * Math.PI * freqs[i] / fs;
+          const c1 = Math.cos(w), s1 = Math.sin(w);
+          const c2 = Math.cos(2 * w), s2 = Math.sin(2 * w);
+          let totalDb = 0;
+          for (let j = 0; j < activeCoeffs.length; j++) {
+            const c = activeCoeffs[j];
+            const nr = c.b0 + c.b1 * c1 + c.b2 * c2;
+            const ni = -(c.b1 * s1 + c.b2 * s2);
+            const dr = 1 + c.a1 * c1 + c.a2 * c2;
+            const di = -(c.a1 * s1 + c.a2 * s2);
+            const magSq = (nr * nr + ni * ni) / Math.max(1e-12, dr * dr + di * di);
+            totalDb += 10 * Math.log10(Math.max(1e-12, magSq));
+          }
+          out[i] = Math.max(-18, Math.min(18, totalDb));
+        }
+      }
+      eqCurveCacheKey = key;
+      eqCurveCacheVals = out;
+      return out;
+    }
 
     function updateAudioDynamics() {
       if (!audioCtx || !levelerNode || !limiterNode) return;
@@ -2346,6 +2705,16 @@
         masterGain.gain.value = masterVolume;
         synthGain = audioCtx.createGain();
         synthGain.gain.value = 1;
+        eqPreampNode = audioCtx.createGain();
+        eqPreampNode.gain.value = 1;
+        eqFilters = EQ_BAND_DEFS.map((def) => {
+          const f = audioCtx.createBiquadFilter();
+          f.type = def.type;
+          f.frequency.value = def.f;
+          f.Q.value = def.q;
+          f.gain.value = 0;
+          return f;
+        });
         levelerNode = audioCtx.createDynamicsCompressor();
         limiterNode = audioCtx.createDynamicsCompressor();
         analyserNode = audioCtx.createAnalyser();
@@ -2353,11 +2722,19 @@
         analyserNode.minDecibels = -88;
         analyserNode.maxDecibels = -8;
         analyserNode.smoothingTimeConstant = 0.76;
+
         synthGain.connect(masterGain);
-        masterGain.connect(levelerNode);
+        masterGain.connect(eqPreampNode);
+        let chain = eqPreampNode;
+        for (const f of eqFilters) {
+          chain.connect(f);
+          chain = f;
+        }
+        chain.connect(levelerNode);
         levelerNode.connect(limiterNode);
         limiterNode.connect(analyserNode);
         analyserNode.connect(audioCtx.destination);
+        applyEqToAudio(false);
         updateAudioDynamics();
       }
       if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -2446,7 +2823,7 @@
       currentItem: null, lastGenderVoice: null, isPlaying: false, keyFilter: null,
       searchQuery: '', voiceFilter: 'ALL',
       stats: { complianceRate: 100, stoppedEarly: false, voiceViolations: 0, harmonyViolations: 0, bpmViolations: 0, artistViolations: 0 },
-      rules: { noRepeat: true, alternateVoice: true, harmonicLogic: true, harmonyMode: 'camelot_classic', bpmLogic: true, energyFlow: 'smooth', maxBpmDelta: 12, artistSeparation: true, minArtistGap: 3, strictStop: false, autoCycle: false, crossfadeSec: 2, volumeNorm: true, normTarget: -14, normLimiter: 'soft' }
+      rules: { noRepeat: true, alternateVoice: true, harmonicLogic: true, harmonyMode: 'camelot_classic', bpmLogic: true, energyFlow: 'smooth', maxBpmDelta: 12, artistSeparation: true, minArtistGap: 3, strictStop: false, autoCycle: false, crossfadeSec: 2, volumeNorm: true, normTarget: -14, normLimiter: 'soft', autoTrim: true, autoTrimThresh: -38 }
     };
 
     const escapeHtml = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -2459,7 +2836,8 @@
         db[`${t.fileName || t.title}::${t.fileSize || 0}`] = {
           title: t.title, artist: t.artist, voice: t.voice, key: t.key, bpm: t.bpm, energy: t.energy,
           loudnessDb: Number.isFinite(t.loudnessDb) ? t.loudnessDb : null,
-          peakDb: Number.isFinite(t.peakDb) ? t.peakDb : null
+          peakDb: Number.isFinite(t.peakDb) ? t.peakDb : null,
+          cueMap: t.cueMap || null
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
       } catch (_) {}
@@ -2478,6 +2856,7 @@
         rules: state.rules
       });
       state.queue = plan.queue; state.stats = plan.stats; renderAll();
+      if (state.isPlaying) preanalyzeNextTrack();
     }
 
     function getDeckGainNode(deck) {
@@ -2627,8 +3006,36 @@
       }
     }
 
+    function getTrackCuePoints(track) {
+      if (!track || track.isDemo || !state.rules.autoTrim || !track.cueMap) return { cueInSec: 0, cueOutSec: null };
+      const key = String(state.rules.autoTrimThresh || -38);
+      const pair = track.cueMap[key] || track.cueMap['-38'] || null;
+      if (!Array.isArray(pair) || pair.length !== 2) return { cueInSec: 0, cueOutSec: null };
+      const cIn = Number.isFinite(pair[0]) && pair[0] > 0.12 ? pair[0] : 0;
+      const cOut = Number.isFinite(pair[1]) && pair[1] > cIn + 3 ? pair[1] : null;
+      return { cueInSec: cIn, cueOutSec: cOut };
+    }
+
+    function seekDeckToCueIn(deck, cueInSec) {
+      if (!deck || !(cueInSec > 0.12)) {
+        try { deck.currentTime = 0; } catch (_) {}
+        return;
+      }
+      const applySeek = () => {
+        try {
+          if (Number.isFinite(deck.duration) && deck.duration > cueInSec + 2) {
+            deck.currentTime = cueInSec;
+          }
+        } catch (_) {}
+      };
+      if (deck.readyState >= 1) applySeek();
+      else deck.addEventListener('loadedmetadata', applySeek, { once: true });
+    }
+
     async function ensureTrackLoudnessLive(track, deck) {
-      if (!track || track.isDemo || Number.isFinite(track.loudnessDb) || track._measuringLoudness) return;
+      const needLoud = !Number.isFinite(track && track.loudnessDb);
+      const needCue = Boolean(state.rules.autoTrim && track && !track.cueMap);
+      if (!track || track.isDemo || (!needLoud && !needCue) || track._measuringLoudness) return;
       if (!track.file && !track.objectUrl) return;
       track._measuringLoudness = true;
       try {
@@ -2637,9 +3044,14 @@
         const dec = await audioCtx.decodeAudioData(rawBuf.slice(0));
         const channels = [];
         for (let c = 0; c < Math.min(2, dec.numberOfChannels); c++) channels.push(dec.getChannelData(c));
-        const loud = E.analyzeLoudness(channels, dec.sampleRate);
-        track.loudnessDb = loud.loudnessDb;
-        track.peakDb = loud.peakDb;
+        if (needLoud) {
+          const loud = E.analyzeLoudness(channels, dec.sampleRate);
+          track.loudnessDb = loud.loudnessDb;
+          track.peakDb = loud.peakDb;
+        }
+        if (!track.cueMap) {
+          track.cueMap = E.analyzeCueMap(channels, dec.sampleRate);
+        }
         persistTrackTag(track);
         if (state.currentItem && state.currentItem.track.id === track.id) {
           applyDeckNormGain(deck || activeDeck, track, true);
@@ -2648,6 +3060,15 @@
         renderLists();
       } catch (_) {}
       track._measuringLoudness = false;
+    }
+
+    function preanalyzeNextTrack() {
+      if (!state.rules.volumeNorm && !state.rules.autoTrim) return;
+      const next = state.queue[0] && state.queue[0].track;
+      if (!next || next.isDemo || next._measuringLoudness) return;
+      if (!Number.isFinite(next.loudnessDb) || (state.rules.autoTrim && !next.cueMap)) {
+        ensureTrackLoudnessLive(next, null);
+      }
     }
 
     function playItem(item, opts = {}) {
@@ -2674,6 +3095,7 @@
         synth.stop();
         const outDeck = activeDeck;
         const inDeck = activeDeck === deckA ? deckB : deckA;
+        const { cueInSec } = getTrackCuePoints(t);
 
         if (wantCrossfade && fadeDuration > 0.15 && outDeck !== inDeck && !outDeck.paused) {
           // Cancella solo un eventuale fade precedente senza fermare outDeck (che diventa il brano in uscita!)
@@ -2688,7 +3110,7 @@
           crossfadeTriggered = false;
           inDeck.pause();
           inDeck.src = t.objectUrl;
-          inDeck.currentTime = 0;
+          seekDeckToCueIn(inDeck, cueInSec);
           applyDeckNormGain(inDeck, t, false);
           setDeckGain(inDeck, 0.001, false);
           inDeck.play().then(() => {
@@ -2705,7 +3127,7 @@
           activeDeck = inDeck;
           crossfadeTriggered = false;
           inDeck.src = t.objectUrl;
-          inDeck.currentTime = 0;
+          seekDeckToCueIn(inDeck, cueInSec);
           applyDeckNormGain(inDeck, t, false);
           setDeckGain(inDeck, 1, false);
           inDeck.play().then(() => {
@@ -2716,9 +3138,10 @@
             renderPlayer();
           });
         }
-        if (state.rules.volumeNorm && !Number.isFinite(t.loudnessDb)) {
+        if ((state.rules.volumeNorm && !Number.isFinite(t.loudnessDb)) || (state.rules.autoTrim && !t.cueMap)) {
           ensureTrackLoudnessLive(t, inDeck);
         }
+        preanalyzeNextTrack();
       }
       state.isPlaying = true;
       renderAll();
@@ -2736,13 +3159,25 @@
     function checkAutoCrossfade() {
       if (!state.isPlaying || !state.currentItem || state.currentItem.track.isDemo) return;
       const cf = state.rules.crossfadeSec || 0;
-      if (cf <= 0 || crossfadeTriggered || state.queue.length === 0) return;
+      if (crossfadeTriggered || state.queue.length === 0) return;
       const deck = activeDeck;
-      if (!deck || deck.paused || !Number.isFinite(deck.duration) || deck.duration <= cf + 1.2) return;
-      const remaining = deck.duration - deck.currentTime;
-      if (deck.currentTime > 0.5 && remaining > 0.1 && remaining <= cf) {
-        crossfadeTriggered = true;
-        playItem(state.queue[0], { useCrossfade: true, fadeSec: Math.min(cf, remaining) });
+      if (!deck || deck.paused || !Number.isFinite(deck.duration) || deck.duration <= 2) return;
+
+      const { cueOutSec } = getTrackCuePoints(state.currentItem.track);
+      const effectiveEnd = (cueOutSec && cueOutSec < deck.duration - 0.15) ? cueOutSec : deck.duration;
+      const remaining = effectiveEnd - deck.currentTime;
+
+      if (cf > 0 && effectiveEnd > cf + 1.2) {
+        if (deck.currentTime > 0.5 && remaining <= cf) {
+          crossfadeTriggered = true;
+          const fadeDur = Math.max(0.25, Math.min(cf, Math.max(0.25, deck.duration - deck.currentTime)));
+          playItem(state.queue[0], { useCrossfade: true, fadeSec: fadeDur });
+        }
+      } else if (state.rules.autoTrim && cueOutSec && cueOutSec < deck.duration - 0.25) {
+        if (deck.currentTime > 0.5 && remaining <= 0.08) {
+          crossfadeTriggered = true;
+          handleTrackEnded();
+        }
       }
     }
 
@@ -2975,6 +3410,7 @@
           energy: (sv && sv.energy) || fn.energy || E.estimateEnergyFromBpm(bpmVal),
           loudnessDb: (sv && Number.isFinite(sv.loudnessDb)) ? sv.loudnessDb : null,
           peakDb: (sv && Number.isFinite(sv.peakDb)) ? sv.peakDb : null,
+          cueMap: (sv && sv.cueMap) ? sv.cueMap : null,
           coverUrl: embeddedCover || folderCover || null,
           folderName: dir || '',
           duration: 180, isDemo: false, file, fileName: file.name, fileSize: file.size, objectUrl: url
@@ -3007,6 +3443,7 @@
           const loud = E.analyzeLoudness(channels, dec.sampleRate);
           t.loudnessDb = loud.loudnessDb;
           t.peakDb = loud.peakDb;
+          t.cueMap = E.analyzeCueMap(channels, dec.sampleRate);
           if (t.keyAuto) { t.key = res.key; t.keyAuto = false; }
           if (t.bpmAuto) { t.bpm = res.bpm; t.energy = res.energy; t.bpmAuto = false; }
           if (t.voiceAuto) t.voice = res.estimatedVoice;
@@ -3565,12 +4002,313 @@
         ctx.restore();
       }
 
+      // Overlay live 10-band EQ frequency response curve on Spectrum & Bars modes
+      if (vizMode !== 'wave' && (eqState.open || isEqNonFlat())) {
+        const logMin = Math.log10(VIZ_MIN_HZ), logMax = Math.log10(VIZ_MAX_HZ);
+        const eqN = 64;
+        if (!window._eqCurveFreqs || window._eqCurveFreqs.length !== eqN) {
+          const arr = new Float32Array(eqN);
+          for (let i = 0; i < eqN; i++) arr[i] = Math.pow(10, logMin + (i / (eqN - 1)) * (logMax - logMin));
+          window._eqCurveFreqs = arr;
+        }
+        const curveDb = getEqCurveDbForFreqs(window._eqCurveFreqs);
+        const zeroY = padT + plotH * 0.5;
+        const dbSpan = 15; // +/- 15 dB fits comfortably in plotH
+
+        ctx.save();
+        // Subtle 0 dB center reference line
+        ctx.strokeStyle = isDark ? 'rgba(251, 191, 36, 0.22)' : 'rgba(180, 83, 9, 0.20)';
+        ctx.lineWidth = Math.max(1, dpr * 0.75);
+        ctx.setLineDash([4 * dpr, 4 * dpr]);
+        ctx.beginPath();
+        ctx.moveTo(padL, zeroY);
+        ctx.lineTo(w - padR, zeroY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // EQ Transfer Function Curve
+        ctx.beginPath();
+        for (let i = 0; i < eqN; i++) {
+          const x = padL + (i / (eqN - 1)) * plotW;
+          const y = Math.max(padT + 2 * dpr, Math.min(padT + plotH - 2 * dpr, zeroY - (curveDb[i] / dbSpan) * (plotH * 0.44)));
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        if (eqState.bypassed) {
+          ctx.strokeStyle = isDark ? 'rgba(148, 163, 184, 0.50)' : 'rgba(100, 116, 139, 0.48)';
+          ctx.lineWidth = 1.5 * dpr;
+          ctx.setLineDash([4 * dpr, 3 * dpr]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        } else {
+          // Soft amber glow pass
+          ctx.strokeStyle = isDark ? 'rgba(251, 191, 36, 0.30)' : 'rgba(217, 119, 6, 0.22)';
+          ctx.lineWidth = 4.5 * dpr;
+          ctx.stroke();
+          // Crisp amber response line
+          ctx.strokeStyle = isDark ? '#fbbf24' : '#d97706';
+          ctx.lineWidth = 2 * dpr;
+          ctx.stroke();
+
+          // Subtle band control markers when EQ drawer is open
+          if (eqState.open) {
+            ctx.fillStyle = isDark ? '#fde68a' : '#b45309';
+            for (let bi = 0; bi < EQ_BAND_DEFS.length; bi++) {
+              const normX = (Math.log10(EQ_BAND_DEFS[bi].f) - logMin) / (logMax - logMin);
+              if (normX < 0 || normX > 1) continue;
+              const bx = padL + normX * plotW;
+              const idx = Math.min(eqN - 1, Math.max(0, Math.round(normX * (eqN - 1))));
+              const by = Math.max(padT + 3 * dpr, Math.min(padT + plotH - 3 * dpr, zeroY - (curveDb[idx] / dbSpan) * (plotH * 0.44)));
+              ctx.beginPath();
+              ctx.arc(bx, by, 2.6 * dpr, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+        ctx.restore();
+      }
+
       const pos = getPos(), sb = document.getElementById('seekBar');
       if (pos.total > 0 && document.activeElement !== sb) sb.value = Math.round((pos.current / pos.total) * 1000);
       document.getElementById('timeCurrent').textContent = formatTime(pos.current);
       document.getElementById('timeTotal').textContent = formatTime(pos.total);
       requestAnimationFrame(drawViz);
     }
+
+    // === 10-Band ISO Equalizer UI Controller ===
+    const eqDrawerEl = document.getElementById('eqDrawer');
+    const btnToggleEq = document.getElementById('btnToggleEq');
+    const vizEqDot = document.getElementById('vizEqDot');
+    const eqPresetSelect = document.getElementById('eqPresetSelect');
+    const btnEqBypass = document.getElementById('btnEqBypass');
+    const btnEqFlat = document.getElementById('btnEqFlat');
+    const btnEqSaveOpen = document.getElementById('btnEqSaveOpen');
+    const btnEqDeletePreset = document.getElementById('btnEqDeletePreset');
+    const eqSaveRow = document.getElementById('eqSaveRow');
+    const eqSaveNameInput = document.getElementById('eqSaveNameInput');
+    const btnEqSaveConfirm = document.getElementById('btnEqSaveConfirm');
+    const btnEqSaveCancel = document.getElementById('btnEqSaveCancel');
+    const eqPreampSlider = document.getElementById('eqPreampSlider');
+    const eqPreampVal = document.getElementById('eqPreampVal');
+    const eqAutoPreamp = document.getElementById('eqAutoPreamp');
+    const eqBandsGrid = document.getElementById('eqBandsGrid');
+
+    function formatSignedDb(v) {
+      const n = Math.round(v * 10) / 10;
+      return `${n > 0 ? '+' : ''}${n.toFixed(1)}`;
+    }
+
+    // Build the 10 vertical band sliders once
+    const eqBandInputs = [];
+    const eqBandValEls = [];
+    if (eqBandsGrid) {
+      eqBandsGrid.innerHTML = '';
+      EQ_BAND_DEFS.forEach((def, idx) => {
+        const col = document.createElement('div');
+        col.className = 'eq-band';
+        const valEl = document.createElement('span');
+        valEl.className = 'eq-val mono';
+        valEl.textContent = '0.0';
+        const wrap = document.createElement('div');
+        wrap.className = 'eq-fader-wrap';
+        const inp = document.createElement('input');
+        inp.type = 'range';
+        inp.className = 'eq-fader';
+        inp.min = '-12';
+        inp.max = '12';
+        inp.step = '0.5';
+        inp.value = String(eqState.bands[idx] || 0);
+        inp.setAttribute('aria-label', `${def.lbl} Hz`);
+        inp.title = L('eqDblClickTip');
+        inp.oninput = () => {
+          eqState.bands[idx] = Number(inp.value);
+          eqState.preset = 'manual';
+          eqState.bypassed = false;
+          applyEqToAudio(true);
+          saveEqState();
+          renderEqUi();
+        };
+        inp.ondblclick = () => {
+          eqState.bands[idx] = 0;
+          eqState.preset = eqState.bands.every((g) => Math.abs(g) < 0.05) ? 'flat' : 'manual';
+          applyEqToAudio(true);
+          saveEqState();
+          renderEqUi();
+        };
+        wrap.appendChild(inp);
+        const freqEl = document.createElement('span');
+        freqEl.className = 'eq-freq mono';
+        freqEl.textContent = def.lbl;
+        col.appendChild(valEl);
+        col.appendChild(wrap);
+        col.appendChild(freqEl);
+        eqBandsGrid.appendChild(col);
+        eqBandInputs.push(inp);
+        eqBandValEls.push(valEl);
+      });
+    }
+
+    function renderEqPresetOptions() {
+      if (!eqPresetSelect) return;
+      const builtInKeys = Object.keys(EQ_BUILTIN_PRESETS);
+      const customNames = Object.keys(eqState.customPresets);
+      let html = `<optgroup label="${escapeHtml(L('eqPresetBuiltInGroup'))}">`;
+      builtInKeys.forEach((k) => {
+        html += `<option value="builtin:${k}">${escapeHtml(L('eqPreset_' + k))}</option>`;
+      });
+      html += `</optgroup>`;
+      if (customNames.length) {
+        html += `<optgroup label="${escapeHtml(L('eqPresetCustomGroup'))}">`;
+        customNames.forEach((name) => {
+          html += `<option value="custom:${escapeHtml(name)}">${escapeHtml(name)}</option>`;
+        });
+        html += `</optgroup>`;
+      }
+      if (eqState.preset === 'manual') {
+        html += `<option value="manual">${escapeHtml(L('eqPreset_manual'))}</option>`;
+      }
+      eqPresetSelect.innerHTML = html;
+      const targetVal = eqState.preset.startsWith('custom:') || eqState.preset === 'manual'
+        ? eqState.preset
+        : `builtin:${EQ_BUILTIN_PRESETS[eqState.preset] ? eqState.preset : 'flat'}`;
+      eqPresetSelect.value = targetVal;
+      if (btnEqDeletePreset) btnEqDeletePreset.classList.toggle('hidden', !eqState.preset.startsWith('custom:'));
+    }
+
+    function renderEqUi() {
+      if (eqDrawerEl) eqDrawerEl.classList.toggle('hidden', !eqState.open);
+      if (btnToggleEq) btnToggleEq.classList.toggle('is-open', eqState.open);
+      if (vizEqDot) {
+        const active = !eqState.bypassed && isEqNonFlat();
+        vizEqDot.classList.toggle('is-active', active);
+        vizEqDot.classList.toggle('is-bypassed', eqState.bypassed);
+      }
+      if (btnEqBypass) {
+        btnEqBypass.textContent = eqState.bypassed ? L('eqBypassBtn') : L('eqActiveBtn');
+        btnEqBypass.classList.toggle('is-active', !eqState.bypassed);
+        btnEqBypass.classList.toggle('is-bypass', eqState.bypassed);
+      }
+      if (eqPreampSlider) eqPreampSlider.value = String(eqState.preampDb);
+      if (eqAutoPreamp) eqAutoPreamp.checked = Boolean(eqState.autoPreamp);
+      if (eqPreampVal) {
+        const eff = getEffectiveEqPreampDb();
+        eqPreampVal.textContent = `${formatSignedDb(eff)} dB`;
+        eqPreampVal.style.color = eff < -0.5 ? 'var(--warning)' : (eff > 0.5 ? '#f59e0b' : 'var(--muted)');
+      }
+      for (let i = 0; i < eqBandInputs.length; i++) {
+        const v = eqState.bands[i] || 0;
+        eqBandInputs[i].value = String(v);
+        eqBandInputs[i].title = L('eqDblClickTip');
+        eqBandValEls[i].textContent = formatSignedDb(v);
+        eqBandValEls[i].classList.toggle('is-mod', !eqState.bypassed && Math.abs(v) >= 0.05);
+      }
+      renderEqPresetOptions();
+    }
+
+    if (btnToggleEq) {
+      btnToggleEq.onclick = () => {
+        eqState.open = !eqState.open;
+        saveEqState();
+        renderEqUi();
+      };
+    }
+    if (btnEqBypass) {
+      btnEqBypass.onclick = () => {
+        eqState.bypassed = !eqState.bypassed;
+        applyEqToAudio(true);
+        saveEqState();
+        renderEqUi();
+      };
+    }
+    if (btnEqFlat) {
+      btnEqFlat.onclick = () => {
+        eqState.bands = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+        eqState.preampDb = 0;
+        eqState.preset = 'flat';
+        eqState.bypassed = false;
+        applyEqToAudio(true);
+        saveEqState();
+        renderEqUi();
+      };
+    }
+    if (eqPresetSelect) {
+      eqPresetSelect.onchange = () => {
+        const val = eqPresetSelect.value;
+        if (val.startsWith('builtin:')) {
+          const key = val.slice(8);
+          if (EQ_BUILTIN_PRESETS[key]) {
+            eqState.bands = [...EQ_BUILTIN_PRESETS[key]];
+            eqState.preset = key;
+            eqState.bypassed = false;
+          }
+        } else if (val.startsWith('custom:')) {
+          const name = val.slice(7);
+          if (eqState.customPresets[name]) {
+            eqState.bands = [...eqState.customPresets[name]];
+            eqState.preset = val;
+            eqState.bypassed = false;
+          }
+        }
+        applyEqToAudio(true);
+        saveEqState();
+        renderEqUi();
+      };
+    }
+    if (btnEqSaveOpen) {
+      btnEqSaveOpen.onclick = () => {
+        eqSaveRow.classList.remove('hidden');
+        eqSaveNameInput.value = eqState.preset.startsWith('custom:') ? eqState.preset.slice(7) : '';
+        eqSaveNameInput.focus();
+      };
+    }
+    if (btnEqSaveCancel) {
+      btnEqSaveCancel.onclick = () => eqSaveRow.classList.add('hidden');
+    }
+    const commitSaveCustomEq = () => {
+      const name = (eqSaveNameInput.value || '').trim().slice(0, 32);
+      if (!name) return;
+      eqState.customPresets[name] = [...eqState.bands];
+      eqState.preset = `custom:${name}`;
+      eqSaveRow.classList.add('hidden');
+      saveEqState();
+      renderEqUi();
+      showStatusKey('statusEqPresetSaved', name);
+    };
+    if (btnEqSaveConfirm) btnEqSaveConfirm.onclick = commitSaveCustomEq;
+    if (eqSaveNameInput) eqSaveNameInput.onkeydown = (e) => { if (e.key === 'Enter') commitSaveCustomEq(); else if (e.key === 'Escape') eqSaveRow.classList.add('hidden'); };
+    if (btnEqDeletePreset) {
+      btnEqDeletePreset.onclick = () => {
+        if (!eqState.preset.startsWith('custom:')) return;
+        const name = eqState.preset.slice(7);
+        delete eqState.customPresets[name];
+        eqState.preset = 'manual';
+        saveEqState();
+        renderEqUi();
+        showStatusKey('statusEqPresetDeleted', name);
+      };
+    }
+    if (eqPreampSlider) {
+      eqPreampSlider.oninput = () => {
+        eqState.preampDb = Number(eqPreampSlider.value);
+        applyEqToAudio(true);
+        saveEqState();
+        renderEqUi();
+      };
+      eqPreampSlider.ondblclick = () => {
+        eqState.preampDb = 0;
+        applyEqToAudio(true);
+        saveEqState();
+        renderEqUi();
+      };
+    }
+    if (eqAutoPreamp) {
+      eqAutoPreamp.onchange = () => {
+        eqState.autoPreamp = eqAutoPreamp.checked;
+        applyEqToAudio(true);
+        saveEqState();
+        renderEqUi();
+      };
+    }
+    renderEqUi();
 
     function switchTab(t) { ['queue','library','history'].forEach((k) => { const c = k[0].toUpperCase() + k.slice(1); document.getElementById('panel' + c).classList.toggle('hidden', k !== t); document.getElementById('tab' + c).classList.toggle('active', k === t); }); }
     document.getElementById('tabQueue').onclick = () => switchTab('queue');
@@ -3597,8 +4335,8 @@
     document.getElementById('btnNext').onclick = () => state.queue.length ? playItem(state.queue[0]) : handleTrackEnded();
     document.getElementById('btnPrev').onclick = () => { if (state.history.length >= 2) { state.history.pop(); playItem(state.history.pop()); } };
     document.getElementById('btnReshuffle').onclick = () => { rebuildQueue(); showStatusKey('statusReshuffled'); };
-    document.getElementById('btnLangIt').onclick = () => setAppLanguage('it');
-    document.getElementById('btnLangEn').onclick = () => setAppLanguage('en');
+    document.getElementById('btnLangIt').onclick = () => { setAppLanguage('it'); renderEqUi(); };
+    document.getElementById('btnLangEn').onclick = () => { setAppLanguage('en'); renderEqUi(); };
     document.getElementById('volumeSlider').oninput = (e) => {
       masterVolume = e.target.value / 100;
       if (masterGain && audioCtx) masterGain.gain.setTargetAtTime(masterVolume, audioCtx.currentTime, 0.015);
@@ -3635,6 +4373,8 @@
     document.getElementById('ruleVolumeNorm').onchange = (e) => { state.rules.volumeNorm = e.target.checked; refreshLiveNormGain(true); };
     document.getElementById('normTarget').onchange = (e) => { state.rules.normTarget = Number(e.target.value); refreshLiveNormGain(true); };
     document.getElementById('normLimiter').onchange = (e) => { state.rules.normLimiter = e.target.value; refreshLiveNormGain(true); };
+    document.getElementById('ruleAutoTrim').onchange = (e) => { state.rules.autoTrim = e.target.checked; if (state.rules.autoTrim && state.isPlaying) preanalyzeNextTrack(); };
+    document.getElementById('autoTrimThresh').onchange = (e) => { state.rules.autoTrimThresh = Number(e.target.value); };
     document.getElementById('optStrictStop').onchange = (e) => { state.rules.strictStop = e.target.checked; rebuildQueue(); };
     document.getElementById('optAutoCycle').onchange = (e) => { state.rules.autoCycle = e.target.checked; };
     document.getElementById('btnClearKeyFilter').onclick = () => { state.keyFilter = null; renderCamelotWheel(); renderLists(); };
@@ -3674,12 +4414,36 @@
 
     function downloadText(name, txt, mime) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: mime })); a.download = name; a.click(); }
     document.getElementById('btnExportM3u').onclick = () => { const items = [...(state.currentItem ? [state.currentItem] : []), ...state.queue]; if (!items.length) return showStatusKey('statusNothingExport'); downloadText(L('m3uFilename'), E.exportM3U(items, currentLang), 'audio/x-mpegurl'); };
-    document.getElementById('btnExportJson').onclick = () => { const data = state.library.map((t) => ({ fileName: t.fileName, fileSize: t.fileSize || 0, title: t.title, artist: t.artist, voice: t.voice, key: t.key, bpm: t.bpm, energy: E.getTrackEnergy(t), loudnessDb: Number.isFinite(t.loudnessDb) ? t.loudnessDb : null, peakDb: Number.isFinite(t.peakDb) ? t.peakDb : null })); downloadText('armoniaplay_tags.json', JSON.stringify(data, null, 2), 'application/json'); };
+    document.getElementById('btnExportJson').onclick = () => {
+      const tracks = state.library.map((t) => ({
+        fileName: t.fileName, fileSize: t.fileSize || 0, title: t.title, artist: t.artist,
+        voice: t.voice, key: t.key, bpm: t.bpm, energy: E.getTrackEnergy(t),
+        loudnessDb: Number.isFinite(t.loudnessDb) ? t.loudnessDb : null,
+        peakDb: Number.isFinite(t.peakDb) ? t.peakDb : null,
+        cueMap: t.cueMap || null
+      }));
+      const payload = {
+        version: 2,
+        tracks,
+        eq: {
+          bypassed: eqState.bypassed,
+          preampDb: eqState.preampDb,
+          autoPreamp: eqState.autoPreamp,
+          preset: eqState.preset,
+          bands: [...eqState.bands],
+          customPresets: { ...eqState.customPresets }
+        },
+        autoTrim: { enabled: state.rules.autoTrim, thresholdDb: state.rules.autoTrimThresh }
+      };
+      downloadText('armoniaplay_tags.json', JSON.stringify(payload, null, 2), 'application/json');
+    };
     document.getElementById('btnImportJson').onclick = () => document.getElementById('importJsonInput').click();
     document.getElementById('importJsonInput').onchange = async (e) => {
       const f = e.target.files[0]; if (!f) return;
       try {
-        JSON.parse(await f.text()).forEach((en) => {
+        const parsed = JSON.parse(await f.text());
+        const entries = Array.isArray(parsed) ? parsed : (Array.isArray(parsed && parsed.tracks) ? parsed.tracks : []);
+        entries.forEach((en) => {
           const t = state.library.find((x) => x.fileName === en.fileName || (x.title === en.title && x.artist === en.artist));
           if (t) {
             if (en.voice) t.voice = en.voice;
@@ -3688,9 +4452,37 @@
             if (en.energy) t.energy = Number(en.energy);
             if (Number.isFinite(en.loudnessDb)) t.loudnessDb = Number(en.loudnessDb);
             if (Number.isFinite(en.peakDb)) t.peakDb = Number(en.peakDb);
+            if (en.cueMap && typeof en.cueMap === 'object') t.cueMap = en.cueMap;
             persistTrackTag(t);
           }
         });
+        if (parsed && !Array.isArray(parsed) && parsed.eq && typeof parsed.eq === 'object') {
+          if (typeof parsed.eq.bypassed === 'boolean') eqState.bypassed = parsed.eq.bypassed;
+          if (Number.isFinite(parsed.eq.preampDb)) eqState.preampDb = Math.max(-12, Math.min(12, Number(parsed.eq.preampDb)));
+          if (typeof parsed.eq.autoPreamp === 'boolean') eqState.autoPreamp = parsed.eq.autoPreamp;
+          if (typeof parsed.eq.preset === 'string') eqState.preset = parsed.eq.preset;
+          if (Array.isArray(parsed.eq.bands) && parsed.eq.bands.length === 10) {
+            eqState.bands = parsed.eq.bands.map((v) => Math.max(-12, Math.min(12, Math.round((Number(v) || 0) * 2) / 2)));
+          }
+          if (parsed.eq.customPresets && typeof parsed.eq.customPresets === 'object') {
+            for (const [k, v] of Object.entries(parsed.eq.customPresets)) {
+              if (Array.isArray(v) && v.length === 10) eqState.customPresets[k] = v.map((n) => Math.max(-12, Math.min(12, Math.round((Number(n) || 0) * 2) / 2)));
+            }
+          }
+          applyEqToAudio(true);
+          saveEqState();
+          renderEqUi();
+        }
+        if (parsed && !Array.isArray(parsed) && parsed.autoTrim && typeof parsed.autoTrim === 'object') {
+          if (typeof parsed.autoTrim.enabled === 'boolean') {
+            state.rules.autoTrim = parsed.autoTrim.enabled;
+            document.getElementById('ruleAutoTrim').checked = state.rules.autoTrim;
+          }
+          if (Number.isFinite(parsed.autoTrim.thresholdDb)) {
+            state.rules.autoTrimThresh = Number(parsed.autoTrim.thresholdDb);
+            document.getElementById('autoTrimThresh').value = String(state.rules.autoTrimThresh);
+          }
+        }
         refreshLiveNormGain(true);
         rebuildQueue(); showStatusKey('statusTagsImported');
       } catch (_) { showStatusKey('statusInvalidJson'); }
@@ -3723,6 +4515,7 @@
             energy: (sv && sv.energy) || fn.energy || E.estimateEnergyFromBpm(bpmVal),
             loudnessDb: (sv && Number.isFinite(sv.loudnessDb)) ? sv.loudnessDb : null,
             peakDb: (sv && Number.isFinite(sv.peakDb)) ? sv.peakDb : null,
+            cueMap: (sv && sv.cueMap) ? sv.cueMap : null,
             duration: 180,
             isDemo: false,
             fileName: item.relativePath || item.fileName,

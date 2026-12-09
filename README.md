@@ -24,13 +24,16 @@ Player musicale locale (**zero installazioni, 100% offline, privacy totale**) id
    - **Onda Energetica**: sale fino al picco intorno al 65% della playlist e poi decresce dolcemente.
 5. **Distanza minima tra brani dello stesso artista**: impone almeno *N* brani di altri artisti tra due brani dello stesso artista (da `≥1` fino a `≥5`), normalizzando automaticamente anche crediti come `feat.`, `ft.`, `with`, `con`.
 
-### 🔍 Analisi Audio Locale, Livellamento Volume & Bilingue (`IT / EN`)
+### 🔍 Analisi Audio Locale, Spettro FFT, EQ 10 Bande, Auto-Loudness & Bilingue (`IT / EN`)
+- **Analizzatore di Spettro Audio FFT in tempo reale (`20 Hz – 20 kHz`)**: FFT logaritmica ad alta risoluzione (`2048` punti, `48` bande) con 3 modalità selezionabili (**Spettro** con curva gradiente e *Peak-Hold*, **Barre** RTA a 48 bande, **Onda** oscilloscopio 32-bit float), lettura live `Hz · dB` e vista espandibile.
+- **Equalizzatore 10 Bande ISO (`31 Hz – 16 kHz`) + Curva live sullo spettro**: pannello apribile con 10 fader verticali (`±12 dB`), curva di risposta in frequenza sovrapposta in tempo reale allo spettro FFT, **Bypass A/B** senza click, **Preamp + Auto-Preamp** anti-pumping, 8 preset studio pronti e salvataggio di preset personalizzati in `localStorage` e backup `.json`.
+- **Auto-Trim Silenzi (Intro / Outro) + Pre-analisi**: salta automaticamente silenzi iniziali e code vuote nel crossfade scegliendo tra 3 soglie (`Conservativo -48 dB`, `Standard -38 dB`, `Radio / Club -30 dB`), con pre-analisi in background del brano successivo in coda.
 - **Livellamento Volume Automatico (Auto-Loudness + Limiter)**: misura il volume integrato RMS (stile EBU R128 con gating su silenzi) e il picco di ogni brano, applicando automaticamente la compensazione in dB (`-16 dB Radio`, `-14 dB Standard`, `-12 dB Club`) insieme a un compressore/limiter broadcast anti-clipping per eliminare gli sbalzi improvvisi di volume tra un brano e l'altro.
 - **Tag ID3v2 e copertine integrate**: legge `TIT2`, `TPE1`, `TKEY`, `TBPM`, copertine `APIC` (MP3), FLAC, M4A/MP4 e immagini `cover.jpg`/`folder.jpg` nella cartella.
 - **Tag opzionali nel nome file**: es. `Artista - Titolo [F] [8A] [112bpm] [E4].mp3`.
-- **Analizzatore locale 100% offline**: rileva automaticamente tonalità (Goertzel + Krumhansl-Schmuckler), BPM, energia RMS e loudness se assenti nei metadati.
-- **Interfaccia bilingue `IT / EN`**: selettore istantaneo nell'intestazione (salvato in `localStorage`) che aggiorna UI, badge delle transizioni, notazione tonale (`La min` ↔ `A min`) ed esportazione `.m3u` senza interrompere la riproduzione.
-- **Persistenza & Export**: tag e misure loudness salvati in `localStorage`, backup/ripristino `.json` ed esportazione playlist `.m3u`.
+- **Analizzatore locale 100% offline**: rileva automaticamente tonalità (Goertzel + Krumhansl-Schmuckler), BPM, energia RMS, loudness e punti di Auto-Trim se assenti nei metadati.
+- **Interfaccia bilingue `IT / EN`**: selettore istantaneo nell'intestazione (salvato in `localStorage`) che aggiorna UI, badge delle transizioni, notazione tonale (`La min` ↔ `A min`), preset EQ ed esportazione `.m3u` senza interrompere la riproduzione.
+- **Persistenza & Export**: tag, misure loudness/cue e preset EQ salvati in `localStorage`, backup/ripristino `.json` (v2 retrocompatibile) ed esportazione playlist `.m3u`.
 
 ---
 
@@ -66,7 +69,7 @@ Scarica **`ArmoniaPlay-Windows-Kit.zip`** dalle [Releases](https://github.com/lu
 Scarica **`ArmoniaPlay-Linux-Kit.zip`** dalle [Releases](https://github.com/luciolibero/ArmoniaPlay/releases) (oppure usa la cartella [`linux/`](linux/)):
 - **Ubuntu / Debian / Mint (`.deb`, x86_64 & ARM64)**:
   ```bash
-  sudo apt install ./armoniaplay_2.2.1_all.deb
+  sudo apt install ./armoniaplay_2.4.0_all.deb
   armoniaplay
   ```
 - **Qualsiasi distro Linux (senza root, voce nel menu Applicazioni + icona)**:
@@ -130,12 +133,15 @@ A 100% offline, zero-installation local music player created by **CQLab** that b
 4. **BPM / Energy Rules**: controls maximum BPM jumps (`±8`, `±12`, `±18`, `±25 BPM`, including `½/2x` half/double-time compatibility) and energy progression curves (**Smooth**, **Ramp Up**, **Cool Down**, **Energy Wave** peaking around 65%).
 5. **Minimum Same-Artist Separation**: enforces at least *N* tracks by other artists between tracks by the same artist (`≥1` to `≥5`), automatically normalizing credits such as `feat.`, `ft.`, and `with`.
 
-### 🔍 Local Audio Analysis, Auto Volume Leveling & Bilingual UI (`IT / EN`)
+### 🔍 Local Audio Analysis, FFT Spectrum, 10-Band EQ, Auto-Loudness & Bilingual UI (`IT / EN`)
+- **Real-Time Logarithmic FFT Audio Spectrum (`20 Hz – 20 kHz`)**: `2048`-point FFT across `48` logarithmic bands with 3 selectable modes (**Spectrum** curve with gradient fill & *Peak-Hold*, 48-band studio RTA **Bars**, and 32-bit float triggered **Wave** oscilloscope), live `Hz · dB` readout, and expand/collapse toggle.
+- **10-Band ISO Equalizer (`31 Hz – 16 kHz`) + Live Spectrum Curve Overlay**: collapsible EQ drawer with 10 vertical faders (`±12 dB`), real-time frequency response curve overlaid on the FFT spectrum, click-free **Bypass A/B**, **Preamp + Auto-Preamp** headroom guard, 8 built-in studio presets, and custom preset persistence in `localStorage` & `.json` backup.
+- **Auto-Trim Silence (Intro / Outro) + Background Pre-Analysis**: automatically trims leading silence and empty tails during crossfades with 3 selectable thresholds (`Conservative -48 dB`, `Standard -38 dB`, `Radio / Club -30 dB`) and background pre-analysis of the next queued track.
 - **Auto Volume Leveling (Loudness + Broadcast Limiter)**: analyzes gated integrated RMS loudness (EBU R128-style) and peak level for every track, applying automatic dB gain compensation (`-16 dB Radio`, `-14 dB Standard`, `-12 dB Club`) plus a real-time broadcast compressor & anti-clipping safety limiter to prevent sudden volume jumps.
 - Reads **ID3v2** tags (`TIT2`, `TPE1`, `TKEY`, `TBPM`), embedded artwork (MP3/FLAC/M4A), and folder covers (`cover.jpg`, `folder.jpg`).
 - Supports optional filename tags: `Artist - Title [F] [8A] [112bpm] [E4].mp3`.
-- Built-in offline audio analyzer (Goertzel + Krumhansl-Schmuckler key detection, onset autocorrelation BPM/RMS energy, and gated loudness).
-- Instant **`IT / EN`** toggle in the header (persisted in `localStorage`) switching all UI strings, transition badges, key notation (`A min` ↔ `La min`), and `.m3u` export live without interrupting playback.
+- Built-in offline audio analyzer (Goertzel + Krumhansl-Schmuckler key detection, onset autocorrelation BPM/RMS energy, gated loudness, and silence cue points).
+- Instant **`IT / EN`** toggle in the header (persisted in `localStorage`) switching all UI strings, transition badges, key notation (`A min` ↔ `La min`), EQ preset labels, and `.m3u` export live without interrupting playback.
 
 ## 📥 Quick Start (EN)
 
@@ -151,7 +157,7 @@ A 100% offline, zero-installation local music player created by **CQLab** that b
   ./Compila-ArmoniaPlay-Nativo.command
   ```
 - **Windows 10 / 11:** Download `ArmoniaPlay-Windows-Kit.zip` and double-click `Avvia-ArmoniaPlay-Silenzioso.vbs` (zero dependencies), or run `Compila-ArmoniaPlay-Windows.bat` to build a standalone `ArmoniaPlay.exe`.
-- **Linux (Ubuntu/Debian/Fedora/Arch):** Download `ArmoniaPlay-Linux-Kit.zip` and either install the included `.deb` (`sudo apt install ./armoniaplay_2.2.1_all.deb`), run `./install-desktop.sh` (any distro, no root), or run `./armoniaplay.sh`.
+- **Linux (Ubuntu/Debian/Fedora/Arch):** Download `ArmoniaPlay-Linux-Kit.zip` and either install the included `.deb` (`sudo apt install ./armoniaplay_2.4.0_all.deb`), run `./install-desktop.sh` (any distro, no root), or run `./armoniaplay.sh`.
 
 ## ☕ Supporta il progetto / Support ArmoniaPlay
 
