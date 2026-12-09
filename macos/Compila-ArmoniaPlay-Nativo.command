@@ -109,9 +109,9 @@ cat > "${CONTENTS_DIR}/Info.plist" <<EOF
   <key>CFBundleIdentifier</key>
   <string>it.cqlab.armoniaplay</string>
   <key>CFBundleVersion</key>
-  <string>2.2.1</string>
+  <string>2.4.0</string>
   <key>CFBundleShortVersionString</key>
-  <string>2.2.1</string>
+  <string>2.4.0</string>
   <key>CFBundleExecutable</key>
   <string>ArmoniaPlay</string>
   <key>CFBundlePackageType</key>
