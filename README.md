@@ -1,6 +1,6 @@
 # ArmoniaPlay — CQLab 🎵
 
-[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Supporta%20%2F%20Donate-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/lucio54341)
+[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Supporta%20%2F%20Donate-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/lucio54341) [![YouTube Channel](https://img.shields.io/badge/YouTube-%40lucioarditoaudio-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@lucioarditoaudio)
 
 **🇮🇹 Italiano** | **[🇬🇧 English below](#-english-documentation)**
 
@@ -8,6 +8,7 @@ Player musicale locale (**zero installazioni, 100% offline, privacy totale**) id
 
 - 🌐 **Demo Live (GitHub Pages):** [Apri ArmoniaPlay nel browser](https://luciolibero.github.io/ArmoniaPlay/)
 - 📦 **Download pronti all'uso:** [Sezione Releases](https://github.com/luciolibero/ArmoniaPlay/releases)
+- 🎬 **Video demo & canale YouTube:** [youtube.com/@lucioarditoaudio](https://www.youtube.com/@lucioarditoaudio)
 - ☕ **Supporta il progetto:** [Offri un caffè su Ko-fi](https://ko-fi.com/lucio54341)
 
 ---
@@ -163,7 +164,7 @@ A 100% offline, zero-installation local music player created by **CQLab** that b
 
 Se ArmoniaPlay ti è utile, puoi offrire un caffè o supportare lo sviluppo su **Ko-fi** / *If you find ArmoniaPlay useful, you can support its development on **Ko-fi**:*
 
-[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Supporta%20%2F%20Donate-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/lucio54341)
+[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Supporta%20%2F%20Donate-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/lucio54341) [![YouTube Channel](https://img.shields.io/badge/YouTube-%40lucioarditoaudio-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@lucioarditoaudio)
 
 ## 📄 License
 
